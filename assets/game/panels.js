@@ -26,7 +26,7 @@ export const PANELS = {
   pager: {
     title: 'Incident log',
     story: '#features',
-    pick: ['#features .feature:nth-of-type(1)', '#features .feature:nth-of-type(2)', '#log .entry:nth-of-type(1) .entry-body', '#log .entry:nth-of-type(2) .entry-body'],
+    pick: ['#features .feature:nth-of-type(1)', '#features .feature:nth-of-type(2)'],
   },
   logbook: {
     title: 'Field log',

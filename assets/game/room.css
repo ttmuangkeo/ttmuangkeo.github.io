@@ -184,7 +184,7 @@ html.game-ready .stage { display: flex; justify-content: center; align-items: fl
 .panel-body .toolkit-groups { margin: 0; display: grid; gap: 0.5rem; }
 .panel-body .toolkit-groups dt { font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--rust-text); }
 .panel-body .toolkit-groups dd { margin: 0.1rem 0 0; }
-.panel-body .toolkit-built, .panel-body .clients-list li { color: var(--muted); }
+.panel-body .clients-list li { color: var(--muted); }
 .panel-body .clients-list strong { color: var(--ink); }
 .panel-body .feature { padding: 0.75rem 0.9rem; border: 2px solid var(--ink); background: #f6f1e4; }
 .panel-body .entry { border-top: 2px solid var(--ink); padding: 0.5rem 0; }

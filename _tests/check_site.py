@@ -845,6 +845,33 @@ def test_new_blocks():
     check("new_blocks", not problems, "; ".join(problems))
 
 
+def _words(fragment):
+    import html as _html
+    return len(_html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+def test_word_budget():
+    """Recruiters skim: each fact has one home and the story stays short (2026-12-03 trim)."""
+    raw = load_story()
+    m = re.search(r"<main>(.*)</main>", raw, re.S)
+    main = re.sub(r"<svg.*?</svg>", "", m.group(1) if m else "", flags=re.S)
+    problems = []
+    total = _words(main)
+    if total > 1000:
+        problems.append(f"story is {total} words, budget 1000")
+    for i, card in enumerate(re.findall(r'<article class="feature[^"]*">(.*?)</article>', main, re.S), 1):
+        if _words(card) > 45:
+            problems.append(f"feature card {i} is {_words(card)} words, budget 45")
+    for i, body in enumerate(re.findall(r'<ul class="entry-body">(.*?)</ul>', main, re.S), 1):
+        n = body.count("<li")
+        if n > 3:
+            problems.append(f"log entry {i} has {n} bullets, budget 3")
+    for cap in re.findall(r'<p class="stop-caption">(.*?)</p>', main, re.S):
+        if _words(cap) > 25:
+            problems.append(f"route caption {_words(cap)} words, budget 25: {cap[:40]!r}")
+    check("word_budget", not problems, "; ".join(problems))
+
+
 VENDOR_THREE = ROOT / "assets" / "vendor" / "three"
 
 
